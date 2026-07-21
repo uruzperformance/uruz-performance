@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 15% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 220 15% 15%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-[#fafafa] text-gray-800;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: block;
+    place-items: unset;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer utilities {
+  /* Horizontal fade: image fades into white on its left edge. */
+  .fade-right {
+    -webkit-mask-image: linear-gradient(
+      to left,
+      #000 35%,
+      rgba(0, 0, 0, 0.92) 58%,
+      rgba(0, 0, 0, 0.45) 78%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+      to left,
+      #000 35%,
+      rgba(0, 0, 0, 0.92) 58%,
+      rgba(0, 0, 0, 0.45) 78%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  /* Narrower fade on mobile — scales proportionally with the smaller image */
+  @media (max-width: 767px) {
+    .fade-right {
+      -webkit-mask-image: linear-gradient(
+        to left,
+        #000 10%,
+        rgba(0, 0, 0, 0.55) 78%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to left,
+        #000 10%,
+        rgba(0, 0, 0, 0.55) 78%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+  }
+
+  /* Vertical fade for mobile: white fades into image at the top edge */
+  .fade-bottom {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.35) 12%,
+      rgba(0, 0, 0, 0.85) 32%,
+      #000 55%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.35) 12%,
+      rgba(0, 0, 0, 0.85) 32%,
+      #000 55%
+    );
+  }
+
+  .section-enter {
+    animation: sectionFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes sectionFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Ambient glow behind content */
+  .home-glow {
+    background:
+      radial-gradient(ellipse 70% 55% at 20% 60%, rgba(219, 234, 254, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 5% 20%, rgba(239, 246, 255, 0.3) 0%, transparent 65%),
+      #fafafa;
+  }
+
+  .supp-glow {
+    background:
+      radial-gradient(ellipse 60% 50% at 25% 55%, rgba(219, 234, 254, 0.35) 0%, transparent 70%),
+      #fafafa;
+  }
+}
